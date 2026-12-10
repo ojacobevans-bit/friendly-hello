@@ -1,9 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
-  ArrowRight, BookOpen, Check, CheckCircle2, Clock3, HeartHandshake, Lightbulb,
-  MessageCircle, Play, ShieldCheck, Sparkles, Users, Zap, Target, CalendarDays,
-  Brain, Gamepad2, BookMarked, Flame, Handshake, Trophy, Smartphone, Menu,
-  ChevronDown, Quote, Video, LockKeyhole, Infinity as InfinityIcon,
+  ArrowRight, BookOpen, CheckCircle2, Clock3, HeartHandshake, Lightbulb,
+  MessageCircle, Play, ShieldCheck, Sparkles, Users, Zap, Target, Gamepad2,
+  BookMarked, Flame, Handshake, Smartphone, ChevronDown, Quote, Video, LockKeyhole,
 } from "lucide-react";
 import { landingConfig as config } from "../config/landing";
 
@@ -41,7 +40,7 @@ const faqs = [
 function SectionHeading({ eyebrow, title, accent, description }: { eyebrow?: string; title: string; accent?: string; description?: string }) {
   return <div className="section-heading"><span className="eyebrow">{eyebrow}</span><h2>{title} {accent && <span>{accent}</span>}</h2>{description && <p>{description}</p>}</div>;
 }
-function CTA({ children = "Quero acessar agora", className = "" }: { children?: React.ReactNode; className?: string }) {
+function CTA({ children = "Quero acessar agora", className = "" }: { children?: ReactNode; className?: string }) {
   return <a className={`cta-button ${className}`} href={checkout} target="_blank" rel="noreferrer">{children}<ArrowRight size={19} /></a>;
 }
 function VideoPlayer({ url, label = "Apresentação do Acervo" }: { url: string; label?: string }) {
