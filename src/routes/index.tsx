@@ -1,23 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { HeroSection, PainSection, SolutionSection, OfferSection, TestimonialsSection, FAQSection, GuaranteeSection, FooterSection, MobileStickyCTA } from "../components/LandingSections";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({ meta: [
+    { title: "+500 Dinâmicas para Culto de Jovens | Acervo para Líderes" },
+    { name: "description", content: "Tenha +500 dinâmicas prontas para seus cultos de jovens. Acesso imediato e vitalício, 3 bônus e garantia de 7 dias por R$ 19,90." },
+    { property: "og:title", content: "+500 Dinâmicas para Culto de Jovens" },
+    { property: "og:description", content: "Quebre o gelo, aumente a participação e aproxime os jovens com dinâmicas prontas para usar." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
   component: Index,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+  return <main><HeroSection/><PainSection/><SolutionSection/><OfferSection/><TestimonialsSection/><FAQSection/><GuaranteeSection/><FooterSection/><MobileStickyCTA/></main>;
 }
