@@ -93,7 +93,6 @@ export function OfferSection() {
 export function TestimonialsSection() {
   return <section className="section"><div className="container"><SectionHeading title="Líderes de jovens que já transformaram seus encontros" description="Veja aqui relatos reais de quem utiliza o Acervo. Substitua os espaços abaixo por depoimentos autorizados."/>
     <div className="testimonial-grid">{config.testimonials.map((item,index)=><article className="testimonial-card" key={index}><div className="testimonial-image">{item.image ? <img src={item.image} alt={`Foto de ${item.role}`} loading="lazy"/> : <div className="image-placeholder"><MessageCircle size={24}/><span>Adicione uma foto autorizada</span></div>}</div><strong>{item.name}</strong><span>{item.role}</span>{item.quote ? <><Quote size={20} className="quote-icon"/><p>“{item.quote}”</p></> : <p className="testimonial-pending">Espaço reservado para um depoimento real.</p>}</article>)}
-      <article className="testimonial-card video-testimonial"><div className="testimonial-video"><VideoPlayer url={config.testimonialVideoUrl} label="Vídeo-depoimento" /></div><strong>Vídeo-depoimento</strong><span>Adicione um vídeo real de um líder</span></article>
     </div>
   </div></section>;
 }
